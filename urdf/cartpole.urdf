@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<robot name="cartpole">
+
+  <material name="grey"><color rgba="0.6 0.6 0.6 1.0"/></material>
+  <material name="blue"><color rgba="0.2 0.4 0.9 1.0"/></material>
+  <material name="orange"><color rgba="1.0 0.5 0.1 1.0"/></material>
+
+  <!-- Fixed rail the cart slides on -->
+  <link name="world">
+    <visual>
+      <geometry><box size="4.0 0.02 0.02"/></geometry>
+      <material name="grey"/>
+    </visual>
+  </link>
+
+  <link name="cart">
+    <visual>
+      <geometry><box size="0.3 0.2 0.1"/></geometry>
+      <material name="blue"/>
+    </visual>
+  </link>
+
+  <!-- Pole: rod of length 0.5 m with the point mass at its tip -->
+  <link name="pole">
+    <visual>
+      <origin xyz="0 0 0.25"/>
+      <geometry><cylinder radius="0.01" length="0.5"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.5"/>
+      <geometry><sphere radius="0.04"/></geometry>
+      <material name="orange"/>
+    </visual>
+  </link>
+
+  <!-- x: cart position along the rail -->
+  <joint name="cart_slider" type="prismatic">
+    <parent link="world"/>
+    <child link="cart"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.0" upper="2.0" effort="100.0" velocity="10.0"/>
+  </joint>
+
+  <!-- theta: pole angle, 0 = upright, positive tilts the tip towards +x -->
+  <joint name="pole_hinge" type="continuous">
+    <parent link="cart"/>
+    <child link="pole"/>
+    <origin xyz="0 0 0.05"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+</robot>
