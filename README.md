@@ -69,7 +69,7 @@ The control law $u_k = \text{clip}\big(-K(\mathbf{x}_k - \mathbf{x}_{\text{ref}}
 ### Option A — Clone & Run Standalone (Fastest)
 
 ```bash
-git clone https://github.com/ahmedyehia0906/Pendulum_LQR_ROS.git pendulum_LQR_ROS
+git clone https://github.com/ahmedyehia0906/Inverted-Pendulum-LQR-ROS.git pendulum_LQR_ROS
 cd pendulum_LQR_ROS
 
 source /opt/ros/jazzy/setup.bash
@@ -84,7 +84,7 @@ ros2 launch pendulum_lqr pendulum.launch.py
 
 ```bash
 cd ~/ros2_ws/src
-git clone https://github.com/ahmedyehia0906/Pendulum_LQR_ROS.git pendulum_lqr
+git clone https://github.com/ahmedyehia0906/Inverted-Pendulum-LQR-ROS.git pendulum_lqr
 
 cd ~/ros2_ws
 source /opt/ros/jazzy/setup.bash
