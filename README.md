@@ -1,5 +1,9 @@
 # Cart-Pole Discrete-Time LQR in ROS 2 (`pendulum_lqr`)
 
+![ROS 2 Jazzy](https://img.shields.io/badge/ROS%202-Jazzy-22314E?logo=ros&logoColor=white)
+![Python 3](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-Apache--2.0-green)
+
 A self-contained ROS 2 (Jazzy) simulation and discrete-time Linear Quadratic Regulator (DLQR) balancing controller for an inverted pendulum on a cart, complete with URDF modeling, live RViz2 3D visualization, interactive parameter tuning, and `rqt_plot` support.
 
 ![Cart-Pole LQR Demo](assets/cartpole_lqr.gif)
@@ -65,7 +69,7 @@ The control law $u_k = \text{clip}\big(-K(\mathbf{x}_k - \mathbf{x}_{\text{ref}}
 ### Option A — Clone & Run Standalone (Fastest)
 
 ```bash
-git clone <your-repo-url> pendulum_LQR_ROS
+git clone https://github.com/ahmedyehia0906/Pendulum_LQR_ROS.git pendulum_LQR_ROS
 cd pendulum_LQR_ROS
 
 source /opt/ros/jazzy/setup.bash
@@ -80,7 +84,7 @@ ros2 launch pendulum_lqr pendulum.launch.py
 
 ```bash
 cd ~/ros2_ws/src
-git clone <your-repo-url> pendulum_lqr
+git clone https://github.com/ahmedyehia0906/Pendulum_LQR_ROS.git pendulum_lqr
 
 cd ~/ros2_ws
 source /opt/ros/jazzy/setup.bash
